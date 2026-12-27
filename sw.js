@@ -3,12 +3,12 @@
  * the latest deploy; offline visitors still get the cached calculators).
  * External requests (Google Analytics, etc.) pass straight through and are never cached.
  */
-var CACHE_NAME = 'rvb-v2';
+var CACHE_NAME = 'rvb-v3';
 var APP_SHELL = [
   './',
   './index.html',
-  './style.css?v=20261227b',
-  './app.js?v=20261227b',
+  './style.css?v=20261227c',
+  './app.js?v=20261227c',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
