@@ -856,7 +856,7 @@
     var baseRent = mode === 'wolse' ? Math.max(0, c.rent) : 0;
     var depLoan = Math.max(0, dep - equity);
     var depInvest = Math.max(0, equity - dep);
-    var dlr = Math.max(0, c.depositLoanRate) / 100 / 12;
+    var dlr = Math.max(0, c.depLoanRate) / 100 / 12;
     var ri = Math.max(0, c.invReturn) / 100 / 12;
     var rg = Math.max(0, c.rentGrowth) / 100;
 
