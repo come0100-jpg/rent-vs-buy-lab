@@ -500,7 +500,7 @@
     if (!isFinite(v)) { return '—'; }
     var neg = v < 0; var a = Math.abs(v); var s;
     if (state.cur === 'usd') {
-      s = '$' + (a >= 100 ? fmtNum(Math.round(a)) : fmtNum(a, 2));
+      s = '$' + ((a >= 100 || Math.abs(a - Math.round(a)) < 0.005) ? fmtNum(Math.round(a)) : fmtNum(a, 2));
     } else {
       s = '₩' + fmtNum(Math.round(a));
     }
