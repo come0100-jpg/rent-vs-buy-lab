@@ -1,0 +1,653 @@
+{
+  "summary": {
+    "passed": 94,
+    "total": 94,
+    "failed": 0,
+    "failures": []
+  },
+  "cases": {
+    "jeonse_kr": {
+      "loan": 240000000,
+      "equity": 160000000,
+      "loanInterestMonthly": 926000.0,
+      "equityCostMonthly": 474666.6666666667,
+      "jeonseMonthly": 1400666.6666666667,
+      "depCostMonthly": 148333.33333333334,
+      "wolseMonthly": 1248333.3333333333,
+      "gapMonthly": 152333.3333333335,
+      "winner": "wolse",
+      "gap2yr": 3656000.0000000037,
+      "jeonse2yr": 33616000.0,
+      "wolse2yr": 29960000.0,
+      "cap": 5.25,
+      "convRate": 3.7714285714285714,
+      "ownRate": 4.8022857142857145,
+      "capMonthlyRent": 1531250.0,
+      "overCap": false,
+      "gapBase": 350000000
+    },
+    "jeonse_us": {
+      "loan": 180000,
+      "equity": 120000,
+      "loanInterestMonthly": 975.0,
+      "equityCostMonthly": 450.0,
+      "jeonseMonthly": 1425.0,
+      "depCostMonthly": 112.5,
+      "wolseMonthly": 1712.5,
+      "gapMonthly": 287.5,
+      "winner": "jeonse",
+      "gap2yr": 6900.0,
+      "jeonse2yr": 34200.0,
+      "wolse2yr": 41100.0,
+      "cap": 5.25,
+      "convRate": 7.111111111111111,
+      "ownRate": 6.333333333333334,
+      "capMonthlyRent": 1181.25,
+      "overCap": true,
+      "gapBase": 270000
+    },
+    "annuity": {
+      "M_420M_4.98_30y": 2249519.8884276235,
+      "total_interest": 389827159.83394444
+    },
+    "rentbuy_kr_jeonse": {
+      "years": 10,
+      "loan0": 420000000,
+      "M": 2249519.8884276235,
+      "acqTax": 6000000.0,
+      "dep": 400000000,
+      "depLoan": 220000000,
+      "nowBuy": 2599519.8884276235,
+      "nowRent": 1098833.3333333335,
+      "buyNW": 418059053.4856276,
+      "rentNW": 397754519.741711,
+      "diffN": 20304533.74391657,
+      "winner": "buy",
+      "beMonth": 27,
+      "beYears": 2.25,
+      "snap": {
+        "year": 10,
+        "buyNW": 418059053.4856276,
+        "rentNW": 397754519.741711,
+        "homeVal": 768050726.517814,
+        "loan": 341430540.85890365,
+        "buyerInvest": -8561132.173282776,
+        "invest": 217754519.74171102,
+        "buyCost": 240998353.75327575,
+        "rentCost": 131859999.99999978,
+        "rentNow": 0.0
+      }
+    },
+    "rentbuy_kr_wolse": {
+      "years": 10,
+      "loan0": 420000000,
+      "M": 2249519.8884276235,
+      "acqTax": 6000000.0,
+      "dep": 50000000,
+      "depLoan": 0.0,
+      "nowBuy": 2599519.8884276235,
+      "nowRent": 1350000.0,
+      "buyNW": 418059053.4856276,
+      "rentNW": 392608417.033399,
+      "diffN": 25450636.452228606,
+      "winner": "buy",
+      "beMonth": 43,
+      "beYears": 3.5833333333333335,
+      "snap": {
+        "year": 10,
+        "buyNW": 418059053.4856276,
+        "rentNW": 392608417.033399,
+        "homeVal": 768050726.517814,
+        "loan": 341430540.85890365,
+        "buyerInvest": -8561132.173282776,
+        "invest": 342608417.033399,
+        "buyCost": 240998353.75327575,
+        "rentCost": 183771104.50976384,
+        "rentNow": 1478308.0172785344
+      }
+    },
+    "rentbuy_us_wolse": {
+      "years": 10,
+      "loan0": 360000,
+      "M": 2275.444884574675,
+      "acqTax": 13500.0,
+      "dep": 5000,
+      "depLoan": 0.0,
+      "nowBuy": 2937.944884574675,
+      "nowRent": 2550.0,
+      "buyNW": 277333.687579187,
+      "rentNW": 161058.35642443222,
+      "diffN": 116275.33115475476,
+      "winner": "buy",
+      "beMonth": 20,
+      "beYears": 1.6666666666666667,
+      "snap": {
+        "year": 10,
+        "buyNW": 277333.687579187,
+        "rentNW": 161058.35642443222,
+        "homeVal": 604762.370704855,
+        "loan": 305194.05490684917,
+        "buyerInvest": -22234.628218818794,
+        "invest": 156058.35642443222,
+        "buyCost": 319411.60524697177,
+        "rentCost": 351521.4003385973,
+        "rentNow": 3091.007672491481
+      }
+    },
+    "rentbuy_hand_breakeven": {
+      "loan0": 0.0,
+      "M": 0.0,
+      "buyNW": 258374246.01000023,
+      "rentNW": 100000000.0,
+      "diffN": 158374246.01000023,
+      "winner": "buy",
+      "beMonth": 2,
+      "beYears": 0.16666666666666666
+    },
+    "moving_kr": {
+      "balance": 360000000,
+      "fee": 1600000.0,
+      "expense": 7050000.0,
+      "total": 407050000.0,
+      "remaining": 2950000.0,
+      "doneCount": 1,
+      "checkTotal": 7,
+      "moveClean": 650000.0,
+      "furnish": 3500000.0
+    },
+    "moving_custom": {
+      "balance": 360000000,
+      "fee": 1600000.0,
+      "expense": 7500000.0,
+      "total": 407500000.0,
+      "remaining": 2500000.0,
+      "doneCount": 2,
+      "checkTotal": 9,
+      "moveClean": 650000.0,
+      "furnish": 3500000.0
+    },
+    "moving_us": {
+      "balance": 3500,
+      "fee": 0.0,
+      "expense": 4200.0,
+      "total": 9200.0,
+      "remaining": 800.0,
+      "doneCount": 0,
+      "checkTotal": 7,
+      "moveClean": 750.0,
+      "furnish": 2500.0
+    }
+  },
+  "checks": [
+    {
+      "name": "jeonse KR equity = 160,000,000",
+      "pass": true,
+      "detail": "got=160000000 expected=160000000"
+    },
+    {
+      "name": "jeonse KR loan interest/month = 926,000",
+      "pass": true,
+      "detail": "got=926000.0 expected=926000.0"
+    },
+    {
+      "name": "jeonse KR own-cash cost/month = 474,666.6667",
+      "pass": true,
+      "detail": "got=474666.6666666667 expected=474666.6666666667"
+    },
+    {
+      "name": "jeonse KR real cost/month = 1,400,666.6667",
+      "pass": true,
+      "detail": "got=1400666.6666666667 expected=1400666.6666666667"
+    },
+    {
+      "name": "jeonse KR deposit cost/month = 148,333.3333",
+      "pass": true,
+      "detail": "got=148333.33333333334 expected=148333.33333333334"
+    },
+    {
+      "name": "jeonse KR monthly rent cost/month = 1,248,333.3333",
+      "pass": true,
+      "detail": "got=1248333.3333333333 expected=1248333.3333333333"
+    },
+    {
+      "name": "jeonse KR gap/month = 152,333.3333",
+      "pass": true,
+      "detail": "got=152333.3333333335 expected=152333.33333333334"
+    },
+    {
+      "name": "jeonse KR winner = wolse",
+      "pass": true,
+      "detail": "wolse"
+    },
+    {
+      "name": "jeonse KR 2-year gap = 3,656,000",
+      "pass": true,
+      "detail": "got=3656000.0000000037 expected=3656000.0"
+    },
+    {
+      "name": "jeonse KR conversion rate = 3.7714286%",
+      "pass": true,
+      "detail": "got=3.7714285714285714 expected=3.7714285714285714"
+    },
+    {
+      "name": "jeonse KR own funding rate = 4.8022857%",
+      "pass": true,
+      "detail": "got=4.8022857142857145 expected=4.8022857142857145"
+    },
+    {
+      "name": "jeonse KR statutory cap = 5.25%",
+      "pass": true,
+      "detail": "got=5.25 expected=5.25"
+    },
+    {
+      "name": "jeonse KR max rent at cap = 1,531,250",
+      "pass": true,
+      "detail": "got=1531250.0 expected=1531250.0"
+    },
+    {
+      "name": "jeonse KR not over cap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "jeonse loan clamped to jeonse (equity 0)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "jeonse deposit==jeonse -> convRate None",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "jeonse deposit==jeonse -> winner still computed by cost",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "jeonse over cap detected (1.6M > 1,531,250)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "jeonse over-cap gap = 68,750",
+      "pass": true,
+      "detail": "got=68750.0 expected=68750.0"
+    },
+    {
+      "name": "jeonse cap min(base+2, 10) = 10%",
+      "pass": true,
+      "detail": "got=10.0 expected=10.0"
+    },
+    {
+      "name": "jeonse zero costs -> tie",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "jeonse cheaper case: 750,000 vs 1,125,000 -> gap 375,000",
+      "pass": true,
+      "detail": "got=375000.0 expected=375000.0"
+    },
+    {
+      "name": "jeonse cheaper case winner = jeonse",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "jeonse cheaper case conv rate = 4%",
+      "pass": true,
+      "detail": "got=4.8 expected=4.8"
+    },
+    {
+      "name": "jeonse US real cost/month",
+      "pass": true,
+      "detail": "got=1425.0 expected=1425.0"
+    },
+    {
+      "name": "jeonse US rent cost/month",
+      "pass": true,
+      "detail": "got=1712.5 expected=1712.5"
+    },
+    {
+      "name": "jeonse US conversion rate",
+      "pass": true,
+      "detail": "got=7.111111111111111 expected=7.111111111111111"
+    },
+    {
+      "name": "annuity 420M @4.98% 30y: balance reaches 0",
+      "pass": true,
+      "detail": "residual=1.8265563994646072e-05"
+    },
+    {
+      "name": "annuity 420M @4.98% 30y: 360 payments = M*360",
+      "pass": true,
+      "detail": "got=809827159.8339422 expected=809827159.8339444"
+    },
+    {
+      "name": "annuity 420M @4.98% 30y: total interest",
+      "pass": true,
+      "detail": "got=389827159.8339634 expected=389827159.83394444"
+    },
+    {
+      "name": "annuity 0% 120M 10y = 1,000,000",
+      "pass": true,
+      "detail": "got=1000000.0 expected=1000000.0"
+    },
+    {
+      "name": "annuity 0% 120M 20y = 500,000",
+      "pass": true,
+      "detail": "got=500000.0 expected=500000.0"
+    },
+    {
+      "name": "annuity 12M @6% 1y = 1,032,796.3968",
+      "pass": true,
+      "detail": "got=1032797.1564849883 expected=1032797.1564849883"
+    },
+    {
+      "name": "annuity principal 0 = 0",
+      "pass": true,
+      "detail": "got=0.0 expected=0.0"
+    },
+    {
+      "name": "rentbuy KR loan = 420,000,000",
+      "pass": true,
+      "detail": "got=420000000 expected=420000000"
+    },
+    {
+      "name": "rentbuy KR acquisition tax = 6,000,000",
+      "pass": true,
+      "detail": "got=6000000.0 expected=6000000"
+    },
+    {
+      "name": "rentbuy KR monthly mortgage = annuity",
+      "pass": true,
+      "detail": "got=2249519.8884276235 expected=2249519.8884276235"
+    },
+    {
+      "name": "rentbuy KR nowBuy = M + holding/12 + maint",
+      "pass": true,
+      "detail": "got=2599519.8884276235 expected=2599519.8884276235"
+    },
+    {
+      "name": "rentbuy KR dep loan = 220,000,000 (400M - 180M)",
+      "pass": true,
+      "detail": "got=220000000 expected=220000000"
+    },
+    {
+      "name": "rentbuy KR nowRent = 0 rent + maint + deposit-loan interest",
+      "pass": true,
+      "detail": "got=1098833.3333333335 expected=1098833.3333333335"
+    },
+    {
+      "name": "rentbuy KR home value at yr10 = 600M * 1.025^10",
+      "pass": true,
+      "detail": "got=768050726.517814 expected=768050726.517814"
+    },
+    {
+      "name": "rentbuy KR buyer side investment = -6M * (1+0.0356/12)^120",
+      "pass": true,
+      "detail": "got=-8561132.173282776 expected=-8561132.173282772"
+    },
+    {
+      "name": "rentbuy KR buy NW = home - loan + side invest",
+      "pass": true,
+      "detail": "got=418059053.4856276 expected=418059053.4856276"
+    },
+    {
+      "name": "rentbuy KR rent NW = deposit + invest - depLoan",
+      "pass": true,
+      "detail": "got=397754519.741711 expected=397754519.741711"
+    },
+    {
+      "name": "rentbuy KR diff = buyNW - rentNW",
+      "pass": true,
+      "detail": "got=20304533.74391657 expected=20304533.74391657"
+    },
+    {
+      "name": "rentbuy KR winner matches sign",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rentbuy KR series lengths = 31",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rentbuy KR series[10] = buyNW",
+      "pass": true,
+      "detail": "got=418059053.4856276 expected=418059053.4856276"
+    },
+    {
+      "name": "rentbuy KR diffs negative before break-even",
+      "pass": true,
+      "detail": "diff[be-1]=-204940.07309621572"
+    },
+    {
+      "name": "rentbuy KR diffs >= 0 from break-even through 30y",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rentbuy KR beYears = beMonth / 12",
+      "pass": true,
+      "detail": "got=2.25 expected=2.25"
+    },
+    {
+      "name": "rentbuy KR loan reaches 0 by year 30 (loanYears=30)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rentbuy KR wolse depLoan = 0",
+      "pass": true,
+      "detail": "got=0.0 expected=0.0"
+    },
+    {
+      "name": "rentbuy KR wolse nowRent = 1.1M + 250k",
+      "pass": true,
+      "detail": "got=1350000.0 expected=1350000.0"
+    },
+    {
+      "name": "rentbuy KR wolse deposit = 50M",
+      "pass": true,
+      "detail": "got=50000000 expected=50000000.0"
+    },
+    {
+      "name": "rentbuy KR wolse series length",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rentbuy US loan = 360,000",
+      "pass": true,
+      "detail": "got=360000 expected=360000.0"
+    },
+    {
+      "name": "rentbuy US acq tax = 13,500",
+      "pass": true,
+      "detail": "got=13500.0 expected=13500.0"
+    },
+    {
+      "name": "rentbuy US nowRent = 2,300 + 250",
+      "pass": true,
+      "detail": "got=2550.0 expected=2550.0"
+    },
+    {
+      "name": "rentbuy US home at yr10 = 450k * 1.03^10",
+      "pass": true,
+      "detail": "got=604762.370704855 expected=604762.370704855"
+    },
+    {
+      "name": "rentbuy US buyer investment = -13,500 * (1+0.05/12)^120",
+      "pass": true,
+      "detail": "got=-22234.628218818794 expected=-22234.62821881878"
+    },
+    {
+      "name": "hand be: buyer NW month0 = 99M, renter = 100M -> buyer behind",
+      "pass": true,
+      "detail": "got=-1000000.0 expected=-1000000.0"
+    },
+    {
+      "name": "hand be: month 1 buyer = 100*(1.1)^(1/12) - 1 < 100",
+      "pass": true,
+      "detail": "got=-202585.9571096301 expected=-202585.9571096301"
+    },
+    {
+      "name": "hand be: month 1 diff still negative",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hand be: month 2 diff >= 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hand be: beMonth = 2 (2/12 = 0.1667 years)",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "hand be: beYears = 0.16667",
+      "pass": true,
+      "detail": "got=0.16666666666666666 expected=0.16666666666666666"
+    },
+    {
+      "name": "hand be: buyer NW at yr10 = 100M*1.1^10 - 1M",
+      "pass": true,
+      "detail": "got=258374246.01000023 expected=258374246.01000023"
+    },
+    {
+      "name": "hand be: renter NW stays 100M",
+      "pass": true,
+      "detail": "got=100000000.0 expected=100000000.0"
+    },
+    {
+      "name": "hand be: diff at yr10 = 100M*(1.1^10 - 1) - 1M",
+      "pass": true,
+      "detail": "got=158374246.01000023 expected=158374246.01000023"
+    },
+    {
+      "name": "zero-rate equal case: winner tie",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "zero-rate equal case: beMonth 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "higher appreciation cannot delay break-even",
+      "pass": true,
+      "detail": "lo=None hi=0.5833333333333334"
+    },
+    {
+      "name": "higher investment return cannot make buying break even sooner",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "years clamp: 99 -> 30",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "series length for 30y = 31",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "moving KR balance = 360,000,000",
+      "pass": true,
+      "detail": "got=360000000 expected=360000000.0"
+    },
+    {
+      "name": "moving KR broker fee = 1,600,000 (0.4% of 400M)",
+      "pass": true,
+      "detail": "got=1600000.0 expected=1600000.0"
+    },
+    {
+      "name": "moving KR fixed items sum = 5,450,000",
+      "pass": true,
+      "detail": "got=5450000.0 expected=5450000.0"
+    },
+    {
+      "name": "moving KR expense = 7,050,000",
+      "pass": true,
+      "detail": "got=7050000.0 expected=7050000.0"
+    },
+    {
+      "name": "moving KR total = 407,050,000",
+      "pass": true,
+      "detail": "got=407050000.0 expected=407050000.0"
+    },
+    {
+      "name": "moving KR remaining = 2,950,000",
+      "pass": true,
+      "detail": "got=2950000.0 expected=2950000.0"
+    },
+    {
+      "name": "moving KR checked = 1/7",
+      "pass": true,
+      "detail": "1/7"
+    },
+    {
+      "name": "moving KR moveClean = 650,000",
+      "pass": true,
+      "detail": "got=650000.0 expected=650000.0"
+    },
+    {
+      "name": "moving KR furnish = 3,500,000",
+      "pass": true,
+      "detail": "got=3500000.0 expected=3500000.0"
+    },
+    {
+      "name": "moving custom sum adds 450,000",
+      "pass": true,
+      "detail": "got=7500000.0 expected=7500000.0"
+    },
+    {
+      "name": "moving custom total",
+      "pass": true,
+      "detail": "got=407500000.0 expected=407500000.0"
+    },
+    {
+      "name": "moving custom checks 2/9",
+      "pass": true,
+      "detail": "2/9"
+    },
+    {
+      "name": "moving contract clamped to deposit -> balance 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "moving fee rate 0 -> fee 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "moving US total = 9,200",
+      "pass": true,
+      "detail": "got=9200.0 expected=9200.0"
+    },
+    {
+      "name": "moving US remaining = 800",
+      "pass": true,
+      "detail": "got=800.0 expected=800.0"
+    },
+    {
+      "name": "fx: 400,000,000 KRW -> 275,862 USD (rounded)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fx: 275,862 USD -> 400,000,000 KRW",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

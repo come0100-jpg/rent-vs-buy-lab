@@ -1,0 +1,39 @@
+{
+  "name": "Rent vs. Buy & Housing Cost Lab — Jeonse Conversion Rate, Buy vs Rent Break-Even & Moving Cost Calculator",
+  "short_name": "Housing Cost Lab",
+  "description": "Compare jeonse vs monthly rent with the effective conversion rate and Korean statutory cap, simulate buying vs renting over 1–30 years with a net worth chart, build a moving cost checklist and save scenarios. Works offline.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "en",
+  "dir": "ltr",
+  "theme_color": "#1d4ed8",
+  "background_color": "#f5f8ff",
+  "categories": [
+    "finance",
+    "utilities",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

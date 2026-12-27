@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    window.__rvbErrors = [];
+    window.addEventListener('error', function (e) { window.__rvbErrors.push(String(e.message || e.error || e)); });
+    window.addEventListener('unhandledrejection', function (e) { window.__rvbErrors.push('rejection: ' + String(e.reason)); });
+  </script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DNGVSZ3SN9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DNGVSZ3SN9');
+  </script>
+  <meta name="google-site-verification" content="7sjiQkniqBEq8O-aoL6-lUir7AMXsJ01keIUMbL_LYg">
+  <title>Rent vs. Buy &amp; Housing Cost Lab — Jeonse Conversion Rate, Buy vs Rent Break-Even &amp; Moving Cost Calculator</title>
+  <meta name="description" content="Compare jeonse vs monthly rent with the effective conversion rate and Korean statutory cap, simulate buying vs renting over 1–30 years to find the break-even year and net worth gap, build a moving and move-in cost checklist with broker fee, and save a printable PDF report. Works in your browser.">
+  <meta name="robots" content="index,follow">
+  <meta name="keywords" content="jeonse calculator, jeonse conversion rate, rent vs buy calculator, rent vs buy break-even, housing cost calculator, moving cost calculator, broker fee calculator, korea jeonse, monthly rent vs jeonse, home buying calculator, net worth comparison, 전월세 전환율 계산기, 전세 월세 비교, 매매 임차 비교, 매매 vs 임차 손익분기, 주거비 계산기, 이사비 계산기, 입주 초기비용, 중개보수 계산, 전세자금대출, 전세 손익분기, 내집마련 계산기">
+  <link rel="canonical" href="https://come0100-jpg.github.io/rent-vs-buy-lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rent vs. Buy &amp; Housing Cost Lab">
+  <meta property="og:title" content="Rent vs. Buy &amp; Housing Cost Lab — Jeonse Conversion Rate, Buy vs Rent Break-Even &amp; Moving Cost Calculator">
+  <meta property="og:description" content="Jeonse vs monthly rent comparison with the effective conversion rate and Korean statutory cap, buy vs rent break-even with a 30-year net worth chart, move-in cost checklist and a printable report.">
+  <meta property="og:url" content="https://come0100-jpg.github.io/rent-vs-buy-lab/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M32 11 55 31H48V51H16V31H9z' fill='%23fff'/%3E%3Crect x='27' y='36' width='10' height='15' rx='2' fill='%231d4ed8'/%3E%3Ccircle cx='46' cy='46' r='10.5' fill='%23fbbf24' stroke='%231d4ed8' stroke-width='2'/%3E%3Ctext x='46' y='51' font-size='14' font-weight='700' text-anchor='middle' fill='%231d4ed8'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Housing Cost Lab">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css?v=20261227a">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Rent vs. Buy & Housing Cost Lab — Jeonse Conversion Rate, Buy vs Rent Break-Even & Moving Cost Calculator",
+    "url": "https://come0100-jpg.github.io/rent-vs-buy-lab/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": ["en", "ko"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": [
+      "Jeonse vs monthly rent comparison: effective conversion rate (월세 × 12 ÷ (전세금 − 보증금)), Korean statutory cap (BOK base rate + 2%p), monthly real housing cost and 2-year total difference",
+      "Buy vs rent break-even: 1–30 year simulation with equal-payment mortgage, acquisition tax, holding tax, maintenance, home appreciation, rent growth and investment return on the price difference, plus a net worth chart",
+      "Moving and move-in cost checklist with deposit, contract payment, balance, editable broker fee rate, moving, cleaning, wallpaper/flooring, appliances, furniture and custom items, plus budget and remaining cash",
+      "Saved scenarios in localStorage, copyable summary, shareable link and one-page print/PDF report",
+      "English and Korean, KRW and USD, dark mode, installable offline web app (PWA)"
+    ],
+    "description": "Free housing cost calculator: jeonse vs monthly rent conversion rate, buy vs rent break-even over up to 30 years with a net worth chart, and a moving cost checklist. All calculations run in your browser.",
+    "publisher": { "@type": "Organization", "name": "Everyday Smart Living", "url": "https://everydaysmartliving-tips.blogspot.com" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="top" aria-label="Rent vs. Buy &amp; Housing Cost Lab">
+        <span class="brand-mark" aria-hidden="true">🏠</span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand">Rent vs. Buy &amp; Housing Cost Lab</span>
+          <span class="brand-tag" data-i18n="brandTag">Jeonse · Monthly rent · Buy vs rent · Moving cost</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+          <span id="lang-label">한국어</span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-label" id="theme-label" data-i18n="themeDark">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="hero-kicker" data-i18n="heroKicker">Housing cost reference · Dec 2026</p>
+        <h1 class="hero-title" data-i18n="heroTitle">Jeonse or monthly rent? Buy or rent? What will housing really cost you?</h1>
+        <p class="hero-sub" data-i18n="heroSub">Check whether a jeonse or monthly-rent offer is cheaper using the effective conversion rate and the Korean statutory cap, simulate buying vs renting for 1–30 years to find the break-even year and net worth gap, and plan every won of your moving and move-in costs.</p>
+        <ul class="hero-chips">
+          <li data-i18n="heroChip1">Jeonse vs monthly rent · conversion rate</li>
+          <li data-i18n="heroChip2">Buy vs rent · break-even year</li>
+          <li data-i18n="heroChip3">Moving &amp; move-in cost checklist</li>
+          <li data-i18n="heroChip4">Saved scenarios &amp; PDF report</li>
+        </ul>
+        <p class="hero-notice"><span class="notice-mark" aria-hidden="true">i</span><span data-i18n="heroNotice">Rates and prices are editable reference defaults dated December 2026 — Bank of Korea base rate 3.25% (26 Nov 2026), average mortgage rate 4.98%, jeonse-loan rate 4.63% and deposit rate 3.56% — they are not live quotes. Your bank, landlord and local tax office set the real numbers.</span></p>
+      </div>
+    </section>
+
+    <nav class="tab-nav-wrap" aria-label="Calculator tabs">
+      <div class="container">
+        <div class="tab-nav" role="tablist" aria-label="Choose a calculator">
+          <button class="tab-btn active" type="button" role="tab" id="tab-btn-jeonse" aria-controls="panel-jeonse" aria-selected="true" data-tab="jeonse">
+            <span class="tab-no">01</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabJeonse">Jeonse vs monthly rent</span><span class="tab-sub" data-i18n="tabJeonseSub">Conversion rate · 2-year cost</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-rentbuy" aria-controls="panel-rentbuy" aria-selected="false" tabindex="-1" data-tab="rentbuy">
+            <span class="tab-no">02</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabRentBuy">Buy vs rent</span><span class="tab-sub" data-i18n="tabRentBuySub">Break-even · net worth chart</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-moving" aria-controls="panel-moving" aria-selected="false" tabindex="-1" data-tab="moving">
+            <span class="tab-no">03</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabMoving">Moving budget</span><span class="tab-sub" data-i18n="tabMovingSub">Checklist · broker fee · cash</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-report" aria-controls="panel-report" aria-selected="false" tabindex="-1" data-tab="report">
+            <span class="tab-no">04</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabReport">Saved report</span><span class="tab-sub" data-i18n="tabReportSub">Save · copy · print</span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Shared settings strip -->
+    <div class="settings-wrap">
+      <div class="container settings-bar">
+        <div class="setting-group">
+          <span class="setting-label" data-i18n="setCurrency">Currency</span>
+          <div class="seg seg-sm">
+            <label><input type="radio" name="cur" id="cur-krw" value="krw"><span>KRW ₩</span></label>
+            <label><input type="radio" name="cur" id="cur-usd" value="usd"><span>USD $</span></label>
+          </div>
+        </div>
+        <label class="setting-group setting-fx" for="fx-rate">
+          <span class="setting-label" data-i18n="setFx">Exchange rate 1 USD =</span>
+          <span class="fx-input-wrap"><input type="number" id="fx-rate" min="1" step="10" inputmode="numeric" value="1450"><span class="unit-tag">KRW</span></span>
+        </label>
+        <button class="btn btn-reset" type="button" id="reset-defaults" data-i18n="resetDefaults">Reset reference defaults</button>
+      </div>
+    </div>
+
+    <!-- ===================== 01 JEONSE ===================== -->
+    <section class="tab-panel active" id="panel-jeonse" data-panel="jeonse" role="tabpanel" aria-labelledby="tab-btn-jeonse">
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="jnTitle">Jeonse vs monthly rent — conversion rate &amp; real cost</h2>
+          <p class="panel-lead" data-i18n="jnLead">Enter a jeonse offer and a monthly-rent offer for the same home. The calculator works out what the jeonse money really costs you (loan interest plus the return you give up on your own cash), what the monthly-rent deposit costs, the implied conversion rate between the two and how it compares with the Korean statutory cap.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="jnInputTitle">Your two offers</span></h3>
+            <div class="subblock">
+              <p class="subblock-title" data-i18n="jnBlockJeonse">Jeonse offer</p>
+              <div class="field-row">
+                <label class="field" for="jn-jeonse">
+                  <span class="field-label"><span data-i18n="jnJeonse">Jeonse deposit</span> <span class="unit-tag cur-tag">₩</span></span>
+                  <input type="number" id="jn-jeonse" min="0" step="1000000" inputmode="numeric" value="400000000">
+                </label>
+                <label class="field" for="jn-loan">
+                  <span class="field-label"><span data-i18n="jnLoan">Jeonse loan amount</span> <span class="unit-tag cur-tag">₩</span></span>
+                  <input type="number" id="jn-loan" min="0" step="1000000" inputmode="numeric" value="240000000">
+                </label>
+              </div>
+              <div class="field-row">
+                <label class="field" for="jn-loan-rate">
+                  <span class="field-label"><span data-i18n="jnLoanRate">Jeonse loan rate</span> <span class="unit-tag">% / yr</span></span>
+                  <input type="number" id="jn-loan-rate" min="0" step="0.01" inputmode="decimal" value="4.63">
+                </label>
+                <label class="field" for="jn-opp-rate">
+                  <span class="field-label"><span data-i18n="jnOppRate">Deposit opportunity rate</span> <span class="unit-tag">% / yr</span></span>
+                  <input type="number" id="jn-opp-rate" min="0" step="0.01" inputmode="decimal" value="3.56">
+                </label>
+              </div>
+              <p class="field-hint" data-i18n="jnJeonseHint">The part of the jeonse covered by your own money earns the opportunity rate; the borrowed part pays the loan rate. Both are editable — you can set the opportunity rate to your savings or deposit account rate.</p>
+            </div>
+            <div class="subblock">
+              <p class="subblock-title" data-i18n="jnBlockWolse">Monthly-rent offer</p>
+              <div class="field-row">
+                <label class="field" for="jn-deposit">
+                  <span class="field-label"><span data-i18n="jnDeposit">Monthly-rent deposit</span> <span class="unit-tag cur-tag">₩</span></span>
+                  <input type="number" id="jn-deposit" min="0" step="1000000" inputmode="numeric" value="50000000">
+                </label>
+                <label class="field" for="jn-rent">
+                  <span class="field-label"><span data-i18n="jnRent">Monthly rent</span> <span class="unit-tag cur-tag">₩</span></span>
+                  <input type="number" id="jn-rent" min="0" step="10000" inputmode="numeric" value="1100000">
+                </label>
+              </div>
+              <p class="field-hint" data-i18n="jnWolseHint">The monthly-rent deposit also has an opportunity cost (deposit × opportunity rate ÷ 12), which is added to the monthly rent.</p>
+            </div>
+            <label class="field" for="jn-base-rate">
+              <span class="field-label"><span data-i18n="jnBaseRate">Bank of Korea base rate (for the statutory cap)</span> <span class="unit-tag">% / yr</span></span>
+              <input type="number" id="jn-base-rate" min="0" step="0.25" inputmode="decimal" value="3.25">
+            </label>
+            <p class="field-hint" id="jn-cap-hint">—</p>
+            <div class="preset-row">
+              <button class="preset-btn" type="button" id="jn-example" data-i18n="jnExample">Load example</button>
+            </div>
+            <p class="legal-note" data-i18n="jnLegalNote">Korean statutory conversion cap (Housing Lease Protection Act, Enforcement Decree Art. 9): the lower of the Bank of Korea base rate + 2.0%p and 10% a year — with the base rate of 3.25% (26 Nov 2026) that is 5.25%. It applies when a deposit is converted into monthly rent and is recalculated whenever the base rate changes; check the Bank of Korea's latest release before you sign. Renewals, rent increases and commercial leases follow other rules, and this page is a reference tool, not legal advice.</p>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="resultBadge">RESULT</span>
+              <h3 class="result-title" data-i18n="jnResultTitle">Monthly real housing cost</h3>
+            </div>
+            <div class="verdict" id="jn-verdict">—<span class="verdict-sub" id="jn-verdict-sub"></span></div>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="jnDiffLabel">Monthly difference — cheaper option wins</span>
+              <strong class="result-total-value" id="jn-out-diff">—</strong>
+              <span class="result-status" id="jn-out-status"></span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label" data-i18n="jnMetricJeonse">Jeonse · real cost / month</span><strong class="metric-value" id="jn-out-jeonse-m">—</strong><span class="metric-sub" id="jn-out-jeonse-sub"></span></div>
+              <div class="metric"><span class="metric-label" data-i18n="jnMetricWolse">Monthly rent · real cost / month</span><strong class="metric-value" id="jn-out-wolse-m">—</strong><span class="metric-sub" id="jn-out-wolse-sub"></span></div>
+              <div class="metric"><span class="metric-label" data-i18n="jnMetricJeonse2">Jeonse · 2-year total</span><strong class="metric-value" id="jn-out-jeonse-2y">—</strong><span class="metric-sub" data-i18n="jnTwoYearSub">one 2-year contract</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="jnMetricWolse2">Monthly rent · 2-year total</span><strong class="metric-value" id="jn-out-wolse-2y">—</strong><span class="metric-sub" data-i18n="jnTwoYearSub2">one 2-year contract</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="jnMetricConv">Effective conversion rate</span><strong class="metric-value" id="jn-out-conv">—</strong><span class="metric-sub" id="jn-out-conv-sub"></span></div>
+            </div>
+            <div class="highlight-box">
+              <div class="highlight-row"><span class="highlight-label" data-i18n="jnHlLoanInterest">Jeonse loan interest / month</span><span class="highlight-value" id="jn-hl-loan-interest">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="jnHlEquityCost">Opportunity cost of your jeonse cash / month</span><span class="highlight-value" id="jn-hl-equity-cost">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="jnHlDepCost">Opportunity cost of the rent deposit / month</span><span class="highlight-value" id="jn-hl-dep-cost">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="jnHlOwnRate">Your jeonse funding cost as a rate</span><span class="highlight-value" id="jn-hl-own-rate">—</span></div>
+              <div class="highlight-row highlight-row-big"><span class="highlight-label" data-i18n="jnHlCapRent">Max monthly rent at the statutory cap</span><span class="highlight-value" id="jn-hl-cap-rent">—</span></div>
+              <p class="highlight-sub" id="jn-hl-cap-sub"></p>
+            </div>
+            <div class="result-actions">
+              <button class="btn btn-primary" type="button" id="jn-copy" data-i18n="copySummary">Copy summary</button>
+              <button class="btn" type="button" id="jn-to-rentbuy" data-i18n="jnToRentBuy">Compare buy vs rent →</button>
+            </div>
+            <p class="result-note" data-i18n="jnNote">Real cost = loan interest + the return you give up on your own cash (jeonse) or on the deposit (monthly rent) + the monthly rent itself. It excludes maintenance fees, utilities and moving costs, and assumes the rates you entered stay the same over the 2-year contract. The conversion rate is 월세 × 12 ÷ (전세금 − 월세 보증금).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 02 RENTBUY ===================== -->
+    <section class="tab-panel" id="panel-rentbuy" data-panel="rentbuy" role="tabpanel" aria-labelledby="tab-btn-rentbuy">
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="rbTitle">Buy vs rent — break-even year &amp; net worth</h2>
+          <p class="panel-lead" data-i18n="rbLead">Both households start with the same cash. The buyer puts it down, takes an equal-payment mortgage and pays acquisition tax, holding tax and maintenance while the home grows in value. The renter pays a jeonse deposit or a monthly-rent deposit and rent, and invests whatever money is left at the return you enter. The chart and break-even year show when buying pulls ahead.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="rbBuyTitle">If you buy</span></h3>
+            <div class="field-row">
+              <label class="field" for="rb-price">
+                <span class="field-label"><span data-i18n="rbPrice">Home price</span> <span class="unit-tag cur-tag">₩</span></span>
+                <input type="number" id="rb-price" min="0" step="5000000" inputmode="numeric" value="600000000">
+              </label>
+              <label class="field" for="rb-equity">
+                <span class="field-label"><span data-i18n="rbEquity">Your cash (down payment)</span> <span class="unit-tag cur-tag">₩</span></span>
+                <input type="number" id="rb-equity" min="0" step="1000000" inputmode="numeric" value="180000000">
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field" for="rb-rate">
+                <span class="field-label"><span data-i18n="rbRate">Mortgage rate</span> <span class="unit-tag">% / yr</span></span>
+                <input type="number" id="rb-rate" min="0" step="0.01" inputmode="decimal" value="4.98">
+              </label>
+              <label class="field" for="rb-loan-years">
+                <span class="field-label" data-i18n="rbLoanYears">Loan term (years)</span>
+                <input type="number" id="rb-loan-years" min="1" max="50" step="1" inputmode="numeric" value="30">
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field" for="rb-acq-rate">
+                <span class="field-label"><span data-i18n="rbAcqRate">Acquisition tax &amp; closing costs</span> <span class="unit-tag">%</span></span>
+                <input type="number" id="rb-acq-rate" min="0" step="0.1" inputmode="decimal" value="1.0">
+              </label>
+              <label class="field" for="rb-tax-rate">
+                <span class="field-label"><span data-i18n="rbTaxRate">Annual holding tax (property + comprehensive)</span> <span class="unit-tag">% / yr</span></span>
+                <input type="number" id="rb-tax-rate" min="0" step="0.05" inputmode="decimal" value="0.2">
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field" for="rb-maint">
+                <span class="field-label"><span data-i18n="rbMaint">Maintenance fee / month (both options)</span> <span class="unit-tag cur-tag">₩</span></span>
+                <input type="number" id="rb-maint" min="0" step="10000" inputmode="numeric" value="250000">
+              </label>
+              <label class="field" for="rb-appr">
+                <span class="field-label"><span data-i18n="rbAppr">Home price growth</span> <span class="unit-tag">% / yr</span></span>
+                <input type="number" id="rb-appr" min="0" step="0.1" inputmode="decimal" value="2.5">
+              </label>
+            </div>
+            <p class="param-line" id="rb-loan-line"></p>
+            <p class="field-hint" data-i18n="rbAcqHint">Acquisition tax in Korea is 1% up to ₩600M, slides 1–3% between ₩600M and ₩900M and is 3% above ₩900M (first-home reductions aside). Enter your own rate — it is charged once on the home price at purchase.</p>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">2</span><span data-i18n="rbRentTitle">If you rent</span></h3>
+            <fieldset class="field">
+              <legend class="field-label" data-i18n="rbRentMode">Lease type</legend>
+              <div class="seg">
+                <label><input type="radio" name="rb-rentmode" value="jeonse" checked><span data-i18n="rbModeJeonse">Jeonse (deposit only)</span></label>
+                <label><input type="radio" name="rb-rentmode" value="wolse"><span data-i18n="rbModeWolse">Monthly rent</span></label>
+              </div>
+            </fieldset>
+            <div id="rb-jeonse-fields">
+              <label class="field" for="rb-jeonse">
+                <span class="field-label"><span data-i18n="rbJeonse">Jeonse deposit</span> <span class="unit-tag cur-tag">₩</span></span>
+                <input type="number" id="rb-jeonse" min="0" step="1000000" inputmode="numeric" value="400000000">
+              </label>
+            </div>
+            <div id="rb-wolse-fields" hidden>
+              <div class="field-row">
+                <label class="field" for="rb-deposit">
+                  <span class="field-label"><span data-i18n="rbDeposit">Rent deposit</span> <span class="unit-tag cur-tag">₩</span></span>
+                  <input type="number" id="rb-deposit" min="0" step="1000000" inputmode="numeric" value="50000000">
+                </label>
+                <label class="field" for="rb-rent">
+                  <span class="field-label"><span data-i18n="rbRent">Monthly rent</span> <span class="unit-tag cur-tag">₩</span></span>
+                  <input type="number" id="rb-rent" min="0" step="10000" inputmode="numeric" value="1100000">
+                </label>
+              </div>
+            </div>
+            <div class="field-row">
+              <label class="field" for="rb-dep-loan-rate">
+                <span class="field-label"><span data-i18n="rbDepLoanRate">Deposit loan rate (when deposit &gt; your cash)</span> <span class="unit-tag">% / yr</span></span>
+                <input type="number" id="rb-dep-loan-rate" min="0" step="0.01" inputmode="decimal" value="4.63">
+              </label>
+              <label class="field" for="rb-rent-growth">
+                <span class="field-label"><span data-i18n="rbRentGrowth">Monthly rent growth</span> <span class="unit-tag">% / yr</span></span>
+                <input type="number" id="rb-rent-growth" min="0" step="0.1" inputmode="decimal" value="3.0">
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field" for="rb-inv-return">
+                <span class="field-label"><span data-i18n="rbInvReturn">Return on invested cash difference</span> <span class="unit-tag">% / yr</span></span>
+                <input type="number" id="rb-inv-return" min="0" step="0.1" inputmode="decimal" value="3.56">
+              </label>
+              <label class="field" for="rb-years">
+                <span class="field-label"><span data-i18n="rbYears">Compare over (1–30 years)</span> <span class="unit-tag">yr</span></span>
+                <input type="number" id="rb-years" min="1" max="30" step="1" inputmode="numeric" value="10">
+              </label>
+            </div>
+            <div class="preset-row">
+              <button class="preset-btn" type="button" id="rb-example" data-i18n="rbExample">Load example</button>
+            </div>
+            <p class="field-hint" data-i18n="rbRentHint">If the deposit is larger than your cash, the shortfall is borrowed at the deposit loan rate. Whatever cash is left over (or saved each month because rent is cheaper than the mortgage) is invested at the return you enter; if renting costs more each month, the gap is drawn from that investment.</p>
+          </div>
+        </div>
+
+        <div class="compare-cards two" aria-live="polite">
+          <article class="veh-card" id="rb-res-buy">
+            <div class="veh-head">
+              <span class="veh-badge veh-badge-buy" data-i18n="rbBadgeBuy">Buy</span>
+              <span class="veh-best-badge" id="rb-buy-best" hidden data-i18n="rbBestBadge">Higher net worth</span>
+            </div>
+            <p class="veh-annual-label"><span data-i18n="rbNwLabel">Net worth after</span> <span id="rb-buy-years-lbl">10</span> <span data-i18n="rbYearsUnit">yrs</span></p>
+            <p class="veh-annual-value" id="rb-buy-nw">—</p>
+            <div class="veh-bar"><span class="veh-bar-fill veh-bar-buy" id="rb-buy-bar" style="width:0%"></span></div>
+            <dl class="veh-stats">
+              <div><dt data-i18n="rbStatMonthly">Housing cost / month now</dt><dd id="rb-buy-monthly">—</dd></div>
+              <div><dt data-i18n="rbStatLoan">Mortgage balance</dt><dd id="rb-buy-loan">—</dd></div>
+              <div><dt data-i18n="rbStatPay">Monthly principal + interest</dt><dd id="rb-buy-pay">—</dd></div>
+              <div><dt data-i18n="rbStatHome">Home value at horizon</dt><dd id="rb-buy-home">—</dd></div>
+              <div><dt data-i18n="rbStatCost">Cumulative cost (interest, tax, fees, upkeep)</dt><dd id="rb-buy-cost">—</dd></div>
+              <div><dt data-i18n="rbStatAcq">Acquisition tax (one-time)</dt><dd id="rb-buy-acq">—</dd></div>
+            </dl>
+          </article>
+          <article class="veh-card" id="rb-res-rent">
+            <div class="veh-head">
+              <span class="veh-badge veh-badge-rent" data-i18n="rbBadgeRent">Rent</span>
+              <span class="veh-best-badge" id="rb-rent-best" hidden data-i18n="rbBestBadge">Higher net worth</span>
+            </div>
+            <p class="veh-annual-label"><span data-i18n="rbNwLabel">Net worth after</span> <span id="rb-rent-years-lbl">10</span> <span data-i18n="rbYearsUnit">yrs</span></p>
+            <p class="veh-annual-value" id="rb-rent-nw">—</p>
+            <div class="veh-bar"><span class="veh-bar-fill veh-bar-rent" id="rb-rent-bar" style="width:0%"></span></div>
+            <dl class="veh-stats">
+              <div><dt data-i18n="rbStatMonthly">Housing cost / month now</dt><dd id="rb-rent-monthly">—</dd></div>
+              <div><dt data-i18n="rbStatDep">Deposit paid</dt><dd id="rb-rent-dep">—</dd></div>
+              <div><dt data-i18n="rbStatRentEnd">Monthly rent at horizon</dt><dd id="rb-rent-end">—</dd></div>
+              <div><dt data-i18n="rbStatInvestR">Investment at horizon</dt><dd id="rb-rent-invest">—</dd></div>
+              <div><dt data-i18n="rbStatCostR">Cumulative cost (rent, deposit interest, upkeep)</dt><dd id="rb-rent-cost">—</dd></div>
+              <div><dt data-i18n="rbStatDepLoan">Deposit loan</dt><dd id="rb-rent-deploan">—</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="card result-card compare-summary" aria-live="polite">
+          <div class="result-head">
+            <span class="result-badge" data-i18n="resultBadge">RESULT</span>
+            <h3 class="result-title" data-i18n="rbSummaryTitle">Break-even &amp; net worth summary</h3>
+          </div>
+          <div class="verdict" id="rb-verdict">—<span class="verdict-sub" id="rb-verdict-sub"></span></div>
+          <div class="highlight-box">
+            <div class="highlight-row"><span class="highlight-label" data-i18n="rbHlBe">Break-even (buying pulls ahead)</span><span class="highlight-value" id="rb-hl-be">—</span></div>
+            <div class="highlight-row"><span class="highlight-label" id="rb-hl-buy-lbl">Buy · net worth at horizon</span><span class="highlight-value" id="rb-hl-buy-nw">—</span></div>
+            <div class="highlight-row"><span class="highlight-label" id="rb-hl-rent-lbl">Rent · net worth at horizon</span><span class="highlight-value" id="rb-hl-rent-nw">—</span></div>
+            <div class="highlight-row highlight-row-big"><span class="highlight-label" data-i18n="rbHlDiff">Net worth difference (buy − rent)</span><span class="highlight-value" id="rb-hl-diff">—</span></div>
+            <p class="highlight-sub" id="rb-hl-diff-sub"></p>
+          </div>
+          <div class="result-actions">
+            <button class="btn btn-primary" type="button" id="rb-copy" data-i18n="copySummary">Copy summary</button>
+          </div>
+          <p class="result-note" data-i18n="rbNote">Simplified model: equal monthly mortgage payment (principal + interest), acquisition tax paid once at purchase, holding tax as a % of the current home value, the same maintenance fee on both sides, home price growth and rent growth at the rates you enter, and no transaction tax when selling, no capital-gains tax, no rent-deposit return timing, no vacancy or repair spikes. It is a comparison guide, not investment advice.</p>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-head">
+            <h3 class="card-title" data-i18n="rbChartTitle">Net worth over time — buy vs rent</h3>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot buy"></span><span data-i18n="rbBadgeBuy">Buy</span></span>
+              <span class="legend-item"><span class="legend-dot rent"></span><span data-i18n="rbBadgeRent">Rent</span></span>
+            </div>
+          </div>
+          <div class="chart-wrap" id="rb-chart"></div>
+          <p class="field-hint" data-i18n="rbChartNote">Buy = home value − mortgage balance + side investments. Rent = deposit + investment account − deposit loan. Values are at each year-end in today's entered currency; the dashed green line marks the break-even year.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 MOVING ===================== -->
+    <section class="tab-panel" id="panel-moving" data-panel="moving" role="tabpanel" aria-labelledby="tab-btn-moving">
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="mvTitle">Moving &amp; move-in cost checklist and budget</h2>
+          <p class="panel-lead" data-i18n="mvLead">Tick off each item, edit any amount, and see the total cash you need on move-in day: deposit, contract payment and balance, the broker fee from an editable rate, moving, cleaning, wallpaper and flooring, appliances, furniture and anything you add yourself — then compare it with your budget.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="mvDealTitle">Deal &amp; broker fee</span></h3>
+            <div class="subblock">
+              <div class="field-row">
+                <label class="field" for="mv-deposit">
+                  <span class="field-label"><span data-i18n="mvDeposit">Deposit (jeonse or rent deposit)</span> <span class="unit-tag cur-tag">₩</span></span>
+                  <input type="number" id="mv-deposit" min="0" step="1000000" inputmode="numeric" value="400000000">
+                </label>
+                <label class="field" for="mv-contract">
+                  <span class="field-label"><span data-i18n="mvContract">Contract payment (part of the deposit)</span> <span class="unit-tag cur-tag">₩</span></span>
+                  <input type="number" id="mv-contract" min="0" step="500000" inputmode="numeric" value="40000000">
+                </label>
+              </div>
+              <div class="field-row">
+                <label class="field" for="mv-deal">
+                  <span class="field-label"><span data-i18n="mvDealAmount">Deal amount for the broker fee</span> <span class="unit-tag cur-tag">₩</span></span>
+                  <input type="number" id="mv-deal" min="0" step="1000000" inputmode="numeric" value="400000000">
+                </label>
+                <label class="field" for="mv-fee-rate">
+                  <span class="field-label"><span data-i18n="mvFeeRate">Broker fee rate (editable)</span> <span class="unit-tag">%</span></span>
+                  <input type="number" id="mv-fee-rate" min="0" max="5" step="0.05" inputmode="decimal" value="0.4">
+                </label>
+              </div>
+              <div class="move-sub-row"><span data-i18n="mvBalanceLabel">Balance due (deposit − contract payment)</span><strong id="mv-balance">—</strong></div>
+              <div class="move-sub-row" style="margin-top:8px"><span data-i18n="mvFeeLabel">Broker fee (deal amount × rate)</span><strong id="mv-fee">—</strong></div>
+            </div>
+            <p class="legal-note" data-i18n="mvFeeNote">Korean statutory maximum broker fee rates depend on the deal amount and type (for example, around 0.4% for a jeonse between ₩300M and ₩600M, and 0.5% for a sale between ₩600M and ₩900M); actual fees are negotiated within the cap, and VAT may apply. The rate is editable — check your local rules or ask the broker.</p>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="resultBadge">RESULT</span>
+              <h3 class="result-title" data-i18n="mvResultTitle">Cash needed to move in</h3>
+            </div>
+            <div class="verdict" id="mv-verdict">—<span class="verdict-sub" id="mv-verdict-sub"></span></div>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="mvTotalLabel">Total cash needed (deposit + all costs)</span>
+              <strong class="result-total-value" id="mv-out-total">—</strong>
+              <span class="result-status" id="mv-out-status"></span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label" data-i18n="mvMetricExpense">Real spending (excluding deposit)</span><strong class="metric-value" id="mv-out-expense">—</strong><span class="metric-sub" data-i18n="mvMetricExpenseSub">fees, moving, setup</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="mvMetricDeposit">Deposit</span><strong class="metric-value" id="mv-out-deposit">—</strong><span class="metric-sub" data-i18n="mvMetricDepositSub">returned at the end of the lease</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="mvMetricBudget">Your budget</span><strong class="metric-value" id="mv-out-budget">—</strong><span class="metric-sub" data-i18n="mvMetricBudgetSub">editable below</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="mvMetricRemain">Remaining cash</span><strong class="metric-value" id="mv-out-remaining">—</strong><span class="metric-sub" id="mv-out-rem-sub"></span></div>
+              <div class="metric"><span class="metric-label" data-i18n="mvMetricDone">Checked items</span><strong class="metric-value" id="mv-out-done">—</strong><span class="metric-sub" data-i18n="mvMetricDoneSub">ready / booked</span></div>
+            </div>
+            <div class="highlight-box">
+              <div class="highlight-row"><span class="highlight-label" data-i18n="mvHlFee">Broker fee</span><span class="highlight-value" id="mv-hl-fee">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="mvHlMoveClean">Moving + move-in cleaning</span><span class="highlight-value" id="mv-hl-moveclean">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="mvHlReno">Wallpaper · flooring · repairs</span><span class="highlight-value" id="mv-hl-reno">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="mvHlFurnish">Appliances + furniture</span><span class="highlight-value" id="mv-hl-furnish">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="mvHlOther">Internet · utilities · other</span><span class="highlight-value" id="mv-hl-other">—</span></div>
+            </div>
+            <div class="result-actions">
+              <button class="btn btn-primary" type="button" id="mv-copy" data-i18n="copySummary">Copy summary</button>
+            </div>
+            <p class="result-note" data-i18n="mvNote">The deposit is your money and comes back when the lease ends, but it is tied up for the whole contract — the total above is the cash you must have ready on move-in day. Contract payment is already counted inside the deposit, so it is not added twice. Broker fee, moving quotes and renovation costs vary by region and season.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3 class="card-title"><span class="step-dot">2</span><span data-i18n="mvCheckTitle">Checklist &amp; amounts</span></h3>
+          <div class="move-list" id="mv-list">
+            <div class="move-row" data-item="moving">
+              <input class="move-check" type="checkbox" id="mv-check-moving" data-check="moving">
+              <span class="move-name-wrap"><label class="move-name" for="mv-check-moving" data-i18n="mvItemMoving">Moving company</label><span class="move-hint" data-i18n="mvItemMovingHint">Packing, ladder truck, elevator reservation</span></span>
+              <input type="number" class="move-amount" id="mv-moving" data-amount="moving" min="0" step="10000" inputmode="numeric" value="400000" aria-label="Moving company cost">
+            </div>
+            <div class="move-row" data-item="cleaning">
+              <input class="move-check" type="checkbox" id="mv-check-cleaning" data-check="cleaning">
+              <span class="move-name-wrap"><label class="move-name" for="mv-check-cleaning" data-i18n="mvItemCleaning">Move-in cleaning</label><span class="move-hint" data-i18n="mvItemCleaningHint">Empty-house deep clean before the furniture arrives</span></span>
+              <input type="number" class="move-amount" id="mv-cleaning" data-amount="cleaning" min="0" step="10000" inputmode="numeric" value="250000" aria-label="Move-in cleaning cost">
+            </div>
+            <div class="move-row" data-item="reno">
+              <input class="move-check" type="checkbox" id="mv-check-reno" data-check="reno">
+              <span class="move-name-wrap"><label class="move-name" for="mv-check-reno" data-i18n="mvItemReno">Wallpaper · flooring · repairs</label><span class="move-hint" data-i18n="mvItemRenoHint">Wallpaper, laminate flooring, silicone, small fixes (negotiate with the landlord)</span></span>
+              <input type="number" class="move-amount" id="mv-reno" data-amount="reno" min="0" step="50000" inputmode="numeric" value="1200000" aria-label="Wallpaper and flooring cost">
+            </div>
+            <div class="move-row" data-item="appliances">
+              <input class="move-check" type="checkbox" id="mv-check-appliances" data-check="appliances">
+              <span class="move-name-wrap"><label class="move-name" for="mv-check-appliances" data-i18n="mvItemAppliances">Appliances</label><span class="move-hint" data-i18n="mvItemAppliancesHint">Refrigerator, washing machine, air conditioner, induction, TV</span></span>
+              <input type="number" class="move-amount" id="mv-appliances" data-amount="appliances" min="0" step="100000" inputmode="numeric" value="2000000" aria-label="Appliances cost">
+            </div>
+            <div class="move-row" data-item="furniture">
+              <input class="move-check" type="checkbox" id="mv-check-furniture" data-check="furniture">
+              <span class="move-name-wrap"><label class="move-name" for="mv-check-furniture" data-i18n="mvItemFurniture">Furniture</label><span class="move-hint" data-i18n="mvItemFurnitureHint">Bed, sofa, wardrobe, desk, dining table</span></span>
+              <input type="number" class="move-amount" id="mv-furniture" data-amount="furniture" min="0" step="100000" inputmode="numeric" value="1500000" aria-label="Furniture cost">
+            </div>
+            <div class="move-row" data-item="internet">
+              <input class="move-check" type="checkbox" id="mv-check-internet" data-check="internet">
+              <span class="move-name-wrap"><label class="move-name" for="mv-check-internet" data-i18n="mvItemInternet">Internet · TV · utility setup</label><span class="move-hint" data-i18n="mvItemInternetHint">Installation fees, router, gas/electricity deposit, address change</span></span>
+              <input type="number" class="move-amount" id="mv-internet" data-amount="internet" min="0" step="10000" inputmode="numeric" value="100000" aria-label="Internet and utility setup cost">
+            </div>
+            <div class="move-row" data-item="other">
+              <input class="move-check" type="checkbox" id="mv-check-other" data-check="other">
+              <span class="move-name-wrap"><label class="move-name" for="mv-check-other" data-i18n="mvItemOther">Other</label><span class="move-hint" data-i18n="mvItemOtherHint">Curtains, lighting, locks, storage, cleaning supplies</span></span>
+              <input type="number" class="move-amount" id="mv-other" data-amount="other" min="0" step="10000" inputmode="numeric" value="0" aria-label="Other moving costs">
+            </div>
+          </div>
+          <div id="mv-custom-list"></div>
+          <div class="preset-row" style="margin-top:12px">
+            <button class="preset-btn" type="button" id="mv-add-custom">＋ <span data-i18n="mvAddCustom">Add a custom item</span></button>
+            <button class="preset-btn" type="button" id="mv-example" data-i18n="mvExample">Load example</button>
+          </div>
+          <label class="field" for="mv-budget" style="margin-top:6px;max-width:420px">
+            <span class="field-label"><span data-i18n="mvBudget">Your moving budget (cash you can spend)</span> <span class="unit-tag cur-tag">₩</span></span>
+            <input type="number" id="mv-budget" min="0" step="500000" inputmode="numeric" value="410000000">
+          </label>
+          <p class="field-hint" data-i18n="mvBudgetHint">Compared with the total cash needed including the deposit. If it is negative, that is how much more you need to prepare.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 REPORT ===================== -->
+    <section class="tab-panel" id="panel-report" data-panel="report" role="tabpanel" aria-labelledby="tab-btn-report">
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="rpTitle">Saved scenarios &amp; summary report</h2>
+          <p class="panel-lead" data-i18n="rpLead">Save the current Jeonse, Buy vs rent and Moving settings as a named scenario (up to 8), reload or delete them later, copy the combined summary as text, copy a shareable link with your inputs, or print a one-page report / save it as PDF.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="rpSaveTitle">Save this scenario</span></h3>
+            <label class="field" for="rp-name">
+              <span class="field-label" data-i18n="rpName">Scenario name</span>
+              <input type="text" id="rp-name" maxlength="60" autocomplete="off" data-i18n-ph="rpNamePh" placeholder="e.g. Bundang 600M buy vs jeonse">
+            </label>
+            <div class="result-actions">
+              <button class="btn btn-primary" type="button" id="rp-save" data-i18n="rpSaveBtn">Save current scenario</button>
+              <button class="btn" type="button" id="rp-example" data-i18n="rpExample">Add example scenarios</button>
+            </div>
+            <p class="field-hint" data-i18n="rpSaveHint">Stores the inputs of the Jeonse, Buy vs rent and Moving tabs plus your currency settings in this browser only (localStorage), up to 8 scenarios (the oldest is removed when a 9th is added). No account, and nothing is sent anywhere.</p>
+            <h3 class="card-title list-title"><span class="step-dot">2</span><span data-i18n="rpListTitle">Saved scenarios</span> <span class="count-pill" id="rp-count">0</span></h3>
+            <div id="rp-list"></div>
+            <p class="item-empty" id="rp-empty" hidden data-i18n="rpEmpty">No saved scenarios yet. Set up a comparison and press “Save current scenario”.</p>
+          </div>
+
+          <div class="card result-card">
+            <div class="summary-head">
+              <h3 class="card-title" data-i18n="rpReportTitle">Summary report</h3>
+              <p class="summary-date" id="rp-date"></p>
+            </div>
+            <pre class="plan-box" id="rp-summary-text"></pre>
+            <div class="result-actions">
+              <button class="btn btn-primary" type="button" id="rp-copy" data-i18n="rpCopy">Copy summary</button>
+              <button class="btn" type="button" id="rp-link" data-i18n="rpLink">Copy shareable link</button>
+              <button class="btn" type="button" id="rp-print" data-i18n="rpPrint">Print / Save as PDF</button>
+            </div>
+            <p class="summary-disclaimer" data-i18n="rpDisclaimer">This report is an estimate based on the rates and prices you entered. Policy rates, mortgage rates, taxes, broker fee caps and home prices change — check official or live sources before making a decision.</p>
+            <div class="gumroad-card">
+              <div class="gumroad-card-text">
+                <p class="gumroad-card-kicker" data-i18n="grKicker">DIGITAL DOWNLOAD</p>
+                <p class="gumroad-card-title" data-i18n="grTitle">2027 Minimalist Planner &amp; Calendar</p>
+                <p class="gumroad-card-desc" data-i18n="grDesc">Plan a move, track a house fund and keep every deadline in one printable planner.</p>
+              </div>
+              <div class="gumroad-card-actions">
+                <a class="btn btn-link" href="https://comealive8.gumroad.com/l/2027-minimalist-planner" target="_blank" rel="noopener" data-gumroad="2027-minimalist-planner"><span data-i18n="grCta">View on Gumroad ↗</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no">FAQ</p>
+          <h2 class="section-title" id="faq-title" data-i18n="faqTitle">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary data-i18n="faq1Q">How is the effective jeonse conversion rate calculated?</summary>
+            <p data-i18n="faq1A">Conversion rate = monthly rent × 12 ÷ (jeonse deposit − monthly-rent deposit) × 100. It tells you what annual return the landlord is effectively charging when you pay a smaller deposit and a monthly rent. For example, with a ₩400,000,000 jeonse, a ₩50,000,000 deposit and ₩1,100,000 a month: 13,200,000 ÷ 350,000,000 = 3.77%. Compare that with your own funding cost — the weighted average of the jeonse loan rate and the return on your own cash. If your funding cost is lower than the conversion rate, jeonse is the cheaper option.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq2Q">What is the Korean statutory cap on the conversion rate?</summary>
+            <p data-i18n="faq2A">Under the Housing Lease Protection Act (Art. 7-2) and its Enforcement Decree (Art. 9), when a deposit is converted into monthly rent the rate cannot exceed the lower of (a) the Bank of Korea base rate + 2.0 percentage points and (b) 10% a year. With the base rate at 3.25% (raised on 26 November 2026) the cap is 5.25%. The cap moves when the base rate changes, and it applies to conversions of deposits into monthly rent — renewals, rent increases and commercial leases follow other rules. In the calculator, “Max monthly rent at the statutory cap” = (jeonse − deposit) × cap ÷ 12.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq3Q">How does the buy vs rent break-even calculation work?</summary>
+            <p data-i18n="faq3A">Both options start with the same cash. The buyer uses it as a down payment, borrows the rest with an equal-payment (annuity) mortgage over the loan term, and each month pays principal + interest + holding tax + maintenance. The renter pays the jeonse deposit (or rent deposit + monthly rent) and invests whatever cash is left — or borrows the shortfall at the deposit loan rate — and each month the difference between what the buyer pays and what the renter pays is added to (or drawn from) the renter's investment at the return you enter. At each month the buyer's net worth is home value − mortgage balance + side investments, and the renter's is deposit + investment − deposit loan. The break-even year is the first month after which the buyer's net worth stays at or above the renter's, searched up to 30 years.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq4Q">What costs are included — and left out — in the buy vs rent model?</summary>
+            <p data-i18n="faq4A">Included: down payment, acquisition tax (once, as a % of the price), equal-payment mortgage principal and interest, annual holding tax (as a % of the current home value), the same monthly maintenance fee on both sides, home price growth, monthly rent growth, deposit loan interest when the deposit is bigger than your cash, and investment return on the cash difference. Left out: selling costs and capital gains tax, property-tax deductions and first-home tax breaks, insurance, big repairs or renovation, vacancy, rent deposit return timing, and changes in rates over time. Change the rates and growth numbers to match your own case.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq5Q">How is the moving budget and broker fee worked out?</summary>
+            <p data-i18n="faq5A">Total cash needed = deposit + all other costs (broker fee + moving + cleaning + wallpaper/flooring + appliances + furniture + internet/utility setup + other + custom items). The contract payment is part of the deposit, so it is not added again; the balance due = deposit − contract payment. Broker fee = deal amount × the rate you enter. Real spending = total − deposit (the deposit comes back when the lease ends). Remaining cash = your budget − total cash needed; if it is negative, the gap is the amount you still need to prepare.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq6Q">Is my data saved anywhere?</summary>
+            <p data-i18n="faq6A">No. All calculations run inside your browser, and your inputs, settings, custom checklist items and saved scenarios stay only in this device's localStorage — you can delete them in the Saved report tab or by clearing site data. Only anonymous page views and button-click statistics are collected by Google Analytics (G-DNGVSZ3SN9); the amounts, rents and scenario names you enter are never sent.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Affiliate gear -->
+    <section class="gear-section" id="gear">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no" data-i18n="gearNo">GEAR</p>
+          <h2 class="section-title" data-i18n="gearTitle">Moving &amp; home-setup picks</h2>
+          <p class="section-sub" data-i18n="gearSub">Optional picks from AliExpress that pair with this calculator — a laser distance meter for checking room sizes, a tape measure, stackable storage boxes, a door draft stopper and a smart door sensor.</p>
+        </div>
+        <div class="gear-grid">
+          <a class="gear-card" id="gear-1" data-affiliate="laser-distance-meter" href="https://www.aliexpress.com/" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear1Cat">Laser distance meter</p>
+            <p class="gear-name" data-i18n="gear1Name">Laser Distance Meter — Handheld Digital Rangefinder</p>
+            <p class="gear-desc" data-i18n="gear1Desc">Measure room sizes and ceiling height in seconds when you check a listing or plan furniture placement.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-2" data-affiliate="tape-measure" href="https://www.aliexpress.com/" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear2Cat">Tape measure</p>
+            <p class="gear-name" data-i18n="gear2Name">Self-Locking Steel Tape Measure (5 m / 7.5 m)</p>
+            <p class="gear-desc" data-i18n="gear2Desc">A sturdy auto-lock tape for doorways, appliance gaps and furniture layout on move-in day.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-3" data-affiliate="storage-boxes" href="https://www.aliexpress.com/" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear3Cat">Storage boxes</p>
+            <p class="gear-name" data-i18n="gear3Name">Stackable Foldable Storage Boxes — Closet &amp; Moving Organizers</p>
+            <p class="gear-desc" data-i18n="gear3Desc">Collapsible bins that pack, move and stack neatly in a new closet, then fold away when not in use.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-4" data-affiliate="door-draft-stopper" href="https://www.aliexpress.com/" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear4Cat">Draft stopper</p>
+            <p class="gear-name" data-i18n="gear4Name">Door Draft Stopper &amp; Window Insulation Seal Strip</p>
+            <p class="gear-desc" data-i18n="gear4Desc">A cheap first-week fix that keeps winter drafts and noise out of a newly rented home.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-5" data-affiliate="smart-door-sensor" href="https://www.aliexpress.com/" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear5Cat">Door sensor</p>
+            <p class="gear-name" data-i18n="gear5Name">Smart WiFi / Zigbee Door &amp; Window Sensor</p>
+            <p class="gear-desc" data-i18n="gear5Desc">Get a phone alert when the door or window opens — a simple safety addition for a first home.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+        </div>
+        <p class="disclosure" data-i18n="disclosure">Disclosure: As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you. 고지: 이 사이트는 알리익스프레스 제휴 프로그램에 참여하고 있으며, 자격 있는 구매가 발생하면 추가 비용 없이 수수료를 받습니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <p class="footer-brand" data-i18n="brand">Rent vs. Buy &amp; Housing Cost Lab</p>
+        <p class="footer-text"><span data-i18n="footerText1">Rent vs. Buy &amp; Housing Cost Lab — a free calculator by Everyday Smart Living</span></p>
+        <p class="footer-text footer-text-blog">
+          <a href="https://blog.naver.com/come0100" target="_blank" rel="noopener">네이버 블로그</a> ·
+          <a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a>
+        </p>
+        <p class="footer-text">
+          <a href="./privacy.html" data-i18n="legalPrivacy">Privacy Policy</a> ·
+          <a href="./terms.html" data-i18n="legalTerms">Terms of Use</a> ·
+          <a href="./contact.html" data-i18n="legalContact">Contact</a>
+        </p>
+      </div>
+      <div class="footer-links footer-downloads">
+        <p class="footer-links-title" data-i18n="footerShop">Digital downloads &amp; templates</p>
+        <p class="footer-note-inline" data-i18n="footerShopNote">Printable planners, budget trackers, 4K wallpapers and video loops made by the same studio.</p>
+        <ul>
+          <li><a href="https://comealive8.gumroad.com/l/2027-minimalist-planner" target="_blank" rel="noopener" data-gumroad="2027-minimalist-planner">2027 Minimalist Planner &amp; Calendar</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/2027-budget-expense-tracker-kit" target="_blank" rel="noopener" data-gumroad="2027-budget-expense-tracker-kit">2027 Minimalist Budget &amp; Expense Tracker Kit</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/4k-aesthetic-wallpaper-pack" target="_blank" rel="noopener" data-gumroad="4k-aesthetic-wallpaper-pack">4K Aesthetic Wallpaper Pack (10)</a> <span class="price-tag">$4.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/aesthetic-video-loops-pack" target="_blank" rel="noopener" data-gumroad="aesthetic-vertical-video-loops-pack">Vertical Video Loops Pack (9:16)</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/race-pace-band-training-log" target="_blank" rel="noopener" data-gumroad="race-pace-band-training-log">Race Pace Band &amp; Training Log (PDF)</a> <span class="price-tag">$5.99</span></li>
+          <li><a class="store-link" href="https://comealive8.gumroad.com" target="_blank" rel="noopener" data-gumroad="store"><span data-i18n="browseStore">Browse the whole store</span> <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <p class="footer-links-title" data-i18n="footerAlso">Also from Everyday Smart Living</p>
+        <ul>
+          <li><a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a></li>
+          <li><a href="https://come0100-jpg.github.io/everyday-smart-tools/" target="_blank" rel="noopener">Everyday Smart Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/creator-text-tools/" target="_blank" rel="noopener">Creator Text Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/quick-file-converter/" target="_blank" rel="noopener">Quick File Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/marathon-pace-lab/" target="_blank" rel="noopener">Marathon Pace &amp; Ability Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/qr-share-kit/" target="_blank" rel="noopener">QR &amp; Share Kit</a></li>
+          <li><a href="https://come0100-jpg.github.io/global-size-unit-converter/" target="_blank" rel="noopener">Global Size &amp; Unit Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/runlog-shoe-mileage/" target="_blank" rel="noopener">RunLog: Shoe Mileage Tracker</a></li>
+          <li><a href="https://come0100-jpg.github.io/global-trip-cost-planner/" target="_blank" rel="noopener">Global Trip Cost &amp; Spot Planner</a></li>
+          <li><a href="https://come0100-jpg.github.io/kr-benefit-calculator/" target="_blank" rel="noopener">KR Benefit &amp; Allowance Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/pay-loan-lab/" target="_blank" rel="noopener">Pay &amp; Loan Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/calorie-fasting-lab/" target="_blank" rel="noopener">Daily Calorie, Fasting &amp; Hydration Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/subscription-audit-lab/" target="_blank" rel="noopener">Subscription &amp; Recurring Cost Audit Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/timezone-business-day-lab/" target="_blank" rel="noopener">Global Timezone &amp; Business Day Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/fuel-ev-commute-lab/" target="_blank" rel="noopener">Fuel, EV &amp; Commute Cost Lab</a></li>
+        </ul>
+      </div>
+      <p class="footer-note" data-i18n="footerNote">All calculations run inside your browser and the values you enter are never sent anywhere. Store links go to Gumroad and product links may be AliExpress affiliate links; your inputs are not shared with them. Only anonymous page-view and interaction statistics are collected by Google Analytics (G-DNGVSZ3SN9). Housing cost and tax results are general estimates, not legal, tax or investment advice.</p>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">© <span id="year">2026</span> Everyday Smart Living</p>
+      <p class="footer-copy" data-i18n="footerTagline">Know the real cost — then compare and plan.</p>
+    </div>
+  </footer>
+
+  <div id="print-summary" aria-hidden="true"></div>
+
+  <noscript>
+    <p style="text-align:center;padding:1rem;">Rent vs. Buy &amp; Housing Cost Lab needs JavaScript to calculate. Nothing you enter is sent anywhere.</p>
+  </noscript>
+
+  <script src="app.js?v=20261227a"></script>
+</body>
+</html>
