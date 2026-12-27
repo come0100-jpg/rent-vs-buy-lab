@@ -90,11 +90,11 @@
 | 4 | 1 m 접착식 문 하단 문풍지 (TPE 방풍·방음) | 3256808644408456 | https://s.click.aliexpress.com/e/_c4KXfUek |
 | 5 | Tuya Zigbee 미니 문·창문 도어센서 | 3256809467714827 | https://s.click.aliexpress.com/e/_c3owiz9O |
 
-## 상호 링크 (기존 13곳 푸터에 15호 링크 추가·재배포)
+## 상호 링크 (기존 14곳 푸터에 15호 링크 추가·재배포)
 
-`everyday-smart-tools` `b8a9b12` · `creator-text-tools` `03d5254` · `quick-file-converter` `b9d9174` · `marathon-pace-lab` `5acdd7b` · `qr-share-kit` `3cb3715` · `global-size-unit-converter` `5f629e8` · `runlog-shoe-mileage` `11daaa7` · `global-trip-cost-planner` `6d1b1ac` · `kr-benefit-calculator` `ba65c49` · `pay-loan-lab` `ffe2cd1` · `calorie-fasting-lab` `a9386b2` · `subscription-audit-lab` `8e56a4d` · `timezone-business-day-lab` `3eef2e4`
+`everyday-smart-tools` `b8a9b12` · `creator-text-tools` `03d5254` · `quick-file-converter` `b9d9174` · `marathon-pace-lab` `5acdd7b` · `qr-share-kit` `3cb3715` · `global-size-unit-converter` `5f629e8` · `runlog-shoe-mileage` `11daaa7` · `global-trip-cost-planner` `6d1b1ac` · `kr-benefit-calculator` `ba65c49` · `pay-loan-lab` `ffe2cd1` · `calorie-fasting-lab` `a9386b2` · `subscription-audit-lab` `8e56a4d` · `timezone-business-day-lab` `3eef2e4` · `fuel-ev-commute-lab` `5a27cc1`(들여쓰기 정리 `9a48ef3`)
 
-(새 사이트 푸터에서도 기존 14곳 모두로 링크합니다.)
+(새 사이트 푸터에서도 기존 14곳 모두로 링크하며, 배포 후 14곳 라이브 HTML에서 `rent-vs-buy-lab` 링크 노출을 모두 확인했습니다.)
 
 ## Search Console (come0100@gmail.com)
 
