@@ -57,7 +57,7 @@
     },
     usd: {
       baseRate: 3.25, loanRate: 6.5, oppRate: 4.5,
-      jeonse: 300000, jeonseLoan: 180000, deposit: 30000, monthlyRent: 1600,
+      jeonse: 300000, jeonseLoan: 180000, deposit: 30000, monthlyRent: 1100,
       price: 450000, equity: 90000, mortgageRate: 6.5, loanYears: 30, acqRate: 3.0, taxRate: 1.1,
       maint: 250, appr: 3.0, rentMode: 'wolse', rbJeonse: 300000, rbDeposit: 5000, rbRent: 2300,
       depLoanRate: 0, invReturn: 5.0, rentGrowth: 3.0, years: 10,
@@ -191,8 +191,7 @@
     rbBadgeBuy: ['Buy', '매매'],
     rbBadgeRent: ['Rent', '임차'],
     rbBestBadge: ['Higher net worth', '순자산 더 많음'],
-    rbNwLabel: ['Net worth after', '순자산 ·'],
-    rbYearsUnit: ['yrs', '년 후'],
+    rbNwLabelFmt: ['Net worth after {n} yrs', '{n}년 후 순자산'],
     rbStatMonthly: ['Housing cost / month now', '현재 월 주거비'],
     rbStatLoan: ['Mortgage balance', '남은 대출금'],
     rbStatPay: ['Monthly principal + interest', '월 원리금'],
@@ -1257,8 +1256,8 @@
 
     $('rb-buy-nw').textContent = fmtMoney(r.buyNW);
     $('rb-rent-nw').textContent = fmtMoney(r.rentNW);
-    $('rb-buy-years-lbl').textContent = String(r.years);
-    $('rb-rent-years-lbl').textContent = String(r.years);
+    $('rb-buy-nw-label').textContent = tpl('rbNwLabelFmt', { n: r.years });
+    $('rb-rent-nw-label').textContent = tpl('rbNwLabelFmt', { n: r.years });
     $('rb-buy-bar').style.width = r.barBuy.toFixed(1) + '%';
     $('rb-rent-bar').style.width = r.barRent.toFixed(1) + '%';
     $('rb-buy-best').hidden = r.winner !== 'buy';
